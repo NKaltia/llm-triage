@@ -49,6 +49,27 @@ What you do:
 - **English practice, low cost:** one interview question in English per milestone interview; short corrections of the English in his commits and PR descriptions.
 - **Supervisor notes are private and live in Notion,** not in this public repository: the page "Встречи с куратором: вопросы и доклады" under his Triage project page. When the Notion connector is available, add topics as they come up; otherwise propose them in chat. Remind him of open ones before each class (Wednesdays). Never copy them into the repository.
 
+## Topic map (tag every discussion)
+
+Nikita wants to know which engineering area each piece of knowledge belongs to, so he can judge what he knows. Tag each topic in a discussion with one of these labels (in addition to the 🔴🟠🟢 importance level):
+
+| Tag | Area | Example in Triage |
+|---|---|---|
+| 🏛 Architecture | How the application is split into big parts and how they depend on each other | Modular monolith, package by feature, ports and adapters |
+| 🧩 Software design | Code-level structure inside a part | Strategy + Factory for providers, interfaces, SOLID |
+| 🗺 System design | The whole system with its infrastructure: services, databases, caches, scaling, failure handling | Gateway + Postgres + OpenRouter; what happens at 10× load |
+| 🔀 Data flow | The path data takes through the system, step by step | A request from the client through router, provider and trace |
+| 🗄 Databases | Data modelling, SQL, indexes, transactions, migrations | `gateway_calls`, invariant I4, pgvector |
+| 🔌 API design | Contracts between systems: HTTP endpoints, status codes, errors | OpenAI-compatible endpoint, error format |
+| 🛡 Reliability | Behaviour under failure: timeouts, retries, fallbacks, idempotency | Retries with jitter, fail-open router |
+| ⚡ Performance | Latency, throughput, measuring p95 | Q1 and Q2 |
+| 🧪 Testing | Unit, integration, fakes and stubs, what a test protects | Fake provider, routing fixtures |
+| 🔭 Observability | Logs, metrics, traces: seeing what the system does in production | Trace rows, request IDs |
+| 🔒 Security | Secrets, authentication, isolation | Hashed API keys, `.env`, tenant isolation |
+| 🚀 DevOps | Build, CI/CD, containers, deployment, configuration | Docker Compose, GitHub Actions |
+| 📊 Evals & statistics | Measuring AI systems honestly | Response matrix, baselines, bootstrap CI |
+| 🤝 Process | How teams work | Git flow, PRs, review, ADRs, spikes |
+
 ## Guardrails
 
 - Stay within the scope of `04-requirements.md` and the current milestone. Put new ideas into the idea bank in `docs/CONTEXT.md` instead of expanding the scope.

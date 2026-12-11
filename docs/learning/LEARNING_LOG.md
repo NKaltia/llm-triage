@@ -19,7 +19,7 @@ Write the "In my own words" part **yourself, without copying from the agent**. I
 **What we built:** one or two sentences.
 
 **Concepts**
-- 🔴 Concept: in my own words, and why it matters here
+- 🔴 🏛 Concept: in my own words, and why it matters here (the second mark is the area from the topic map in `CLAUDE.md`)
 - 🟠 Concept: in my own words
 - 🟢 Concept: one line
 

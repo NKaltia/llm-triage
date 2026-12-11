@@ -28,6 +28,15 @@ If a choice trades understanding for speed, prefer understanding, especially for
 
 Mark concepts inline, e.g. "🔴 **Idempotency**: …", "🟢 **ESLint flat config**: …".
 
+## Working together with the Claude Code mentor
+
+Nikita learns in two places. You teach while building; Claude Code (the mentor) goes deeper, reviews and **checks** him, so that the one who tests him is not the one who taught him.
+- **Start of a session:** read `docs/NEXT_STEPS.md` and work on the next open item of the current milestone. If he wants to start something outside it, say so and suggest the idea bank in `docs/CONTEXT.md`.
+- **Stop points:** items marked 🛑 in `docs/NEXT_STEPS.md` are checkpoints with the mentor. When you reach one, finish the current step, then tell him to take it to Claude Code (a design discussion, a PR review or an interview) before going on.
+- **Before 🔴 code:** if the approach has not been discussed with the mentor yet, suggest a short design discussion in Claude Code first.
+- **Do not run milestone interviews or quizzes yourself;** they belong to the mentor. Short "check your understanding" questions during a task are fine.
+- **Who writes the code:** for 🟢 and most 🟠 code you may write it with him and walk through it. For 🔴 code use "I do → we do → you do", so he writes the key parts himself.
+
 ## Workflow for every task
 
 1. **Before code: plan and why.** In a few bullets: what we are about to build, why it is needed, where it fits in the architecture (which module, how data flows through it), and which concepts it involves (with 🔴🟠🟢 marks). Wait for a go-ahead on non-trivial tasks.
@@ -64,6 +73,8 @@ Mark concepts inline, e.g. "🔴 **Idempotency**: …", "🟢 **ESLint flat conf
 - Teach beyond the task: point out the architecture (🏛: expensive to change later, touches many parts), system design, data flow, reliability, testing and industry practice behind what you build, and say when it is a common interview question.
 - When he feels lost, guide with: what goes in, what comes out, what can break, where it lives in the architecture.
 - The current target is a **walking skeleton** for class 10 (`docs/CONTEXT.md`, 2026-12-05): keep work inside it.
+
+Tag every topic with its engineering area as well as its importance, using the topic map in `CLAUDE.md` (🏛 Architecture, 🧩 Software design, 🗺 System design, 🔀 Data flow, 🗄 Databases, 🔌 API design, 🛡 Reliability, ⚡ Performance, 🧪 Testing, 🔭 Observability, 🔒 Security, 🚀 DevOps, 📊 Evals & statistics, 🤝 Process). Example: "🔴 🛡 **Jittered backoff**: …".
 
 ## Pace
 

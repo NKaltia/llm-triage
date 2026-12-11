@@ -21,6 +21,12 @@ The project's memory. Many decisions were made in conversations: brainstorming, 
 
 ## Decision log
 
+### 2026-12-11: One package, organised by module; topic map
+- **The code is one npm package with modules in `src/modules/`,** not npm workspaces with a package per module (the earlier plan in `AGENTS.md`). Each module has a public `index.ts`, and other modules import only from it.
+  - Why: separate packages enforce boundaries with tooling, but cost setup time (several `package.json` and `tsconfig` files, build order) that gives nothing to a solo project with a deadline. A module can still become its own package later, e.g. the router as an npm library (idea bank).
+  - Why by module and not by layer (`controllers/`, `services/`): the parts are very different (the router has no HTTP at all), and each feature then lives in one folder.
+- **Topic map:** every concept is tagged with its engineering area (architecture, software design, system design, data flow, …) as well as its importance, so Nikita can see what he knows in each area (`CLAUDE.md`).
+
 ### 2026-12-05: Walking skeleton for class 10; binary routing; working style
 - **Class 10 target is a walking skeleton,** not all of M0–M3: skeleton and CI, spikes 1–2, a gateway with traces and basic retries, a router-lite (tool rule, rules strategy, fallback), and AI Second Brain through Triage. List in `ROADMAP.md` (M3). Reasons: about 20–28 working hours remain before class 10, alongside other courses; a thin end-to-end system is also easier to understand while it is small. The harness, kNN, Jev and the dashboard follow after class 10. What the course expects at class 10 is to be confirmed with the supervisor.
 - **Routing stays binary (cheap / strong).** Routing across three or four model tiers goes to the idea bank: it would change the labels, the baselines and kNN. Spike 2 may still try 3–4 candidate models and 2–3 datasets, to choose the best pair.
