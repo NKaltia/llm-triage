@@ -54,10 +54,14 @@ TypeScript (strict), Node.js, Express, PostgreSQL + pgvector, Zod, Vitest, GitHu
 
 ```
 docs/            project documents, one-pager/, ROADMAP.md, adr/, learning/
-packages/        (planned) gateway/, router/ (pure module, no HTTP), harness/, shared/
+src/modules/     (planned) gateway/ (HTTP API), tenants/, router/ (pure: no HTTP or SQL), providers/, traces/, harness/
+src/shared/      (planned) config, errors, logging
+test/            (planned) integration tests and fixtures
 datasets/        (planned) versioned dataset files
 .cursor/rules/   agent rules
 ```
+
+One npm package, organised **by module (package by feature), not by layer**. Each module exposes its public API through its own `index.ts`; other modules import only from there, never from a module's internal files. Spike scripts live on `spike/…` branches and are thrown away; only their results are kept (`docs/CONTEXT.md` or an ADR).
 
 ## Current status
 

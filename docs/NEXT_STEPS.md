@@ -21,14 +21,27 @@ Current milestone: **M0** (`ROADMAP.md`). Class-10 target: a walking skeleton (`
 
 Spikes are short, time-boxed checks. Their code may be thrown away; the **result is written down** in `CONTEXT.md` or an ADR.
 
-- [ ] Plan the skeleton with the mentor: modules, folders, tooling. Discuss before writing code.
-- [ ] Repository skeleton: TypeScript strict, ESLint and Prettier, Vitest, Docker Compose with PostgreSQL + pgvector, `.env.example`, a GitHub Actions CI with lint and tests.
+🛑 marks a stop point: take it to the Claude Code mentor before going on. Between stop points the Cursor agent teaches during the work.
+
+- [x] Plan the skeleton with the mentor: modules, folders, tooling (2026-12-11: one package, modules in `src/modules/`).
+- [ ] Repository skeleton on `chore/repo-skeleton`: TypeScript strict, ESLint and Prettier, Vitest with one test, Docker Compose with PostgreSQL + pgvector, `.env.example`, a GitHub Actions CI with lint, typecheck and tests.
+- [ ] 🛑 Review of the skeleton PR.
+- [ ] 🛑 Set up the Claude auto-review and the "CI must be green" rule together (§A).
 - [ ] Spike 1: one OpenRouter call. Do token usage and cost fields come back?
-- [ ] Spike 2: a mini-matrix of about 50 cases × 2–4 candidate models: cost per case, the accuracy gap, and the variance needed to size the experiment. Possibly 2–3 datasets. Choose the model pair and the dataset.
-- [ ] Spike 3: Jev latency from Israel and a first routing question.
-- Spikes 4 (pgvector) and 5 (AI Second Brain endpoint) moved to M3, right before kNN and R9 (`CONTEXT.md`, 2026-12-05).
-- [ ] Decide the open questions the spikes answer (`CONTEXT.md` → Open questions).
-- [ ] M0 milestone review and interview with the mentor; update the learning log.
+- [ ] 🛑 Design spike 2 with the mentor: datasets, candidate models, grading.
+- [ ] Spike 2: a mini-matrix of about 50 cases × 2–4 candidate models: cost per case, the accuracy gap, and the variance needed to size the experiment. Possibly 2–3 datasets.
+- [ ] 🛑 Discuss the spike-2 results: choose the model pair and the dataset; decide the open questions the spikes answer.
+- [ ] 🛑 M0 milestone review and interview; update the learning log.
+- Spike 3 (Jev) when there is time: not needed for the walking skeleton. Spikes 4 and 5 moved to M3 (`CONTEXT.md`, 2026-12-05).
+
+## B2. After M0: the rest of the walking skeleton (no fixed dates; the order matters)
+
+- [ ] 🛑 Before coding: the request lifecycle through the gateway.
+- [ ] Gateway: a pinned-model request passes through; tenants; one trace per request in the database (R1, R3).
+- [ ] 🛑 Before coding: timeouts, retries, backoff and jitter.
+- [ ] Providers: timeouts and retries; the fake provider and its tests (R2).
+- [ ] Router-lite: the tool rule, the rules strategy and the fallback; `model: "auto"` (part of R4). 🛑 Review.
+- [ ] AI Second Brain answers through Triage (R9). Demo. 🛑 Review and interview.
 
 ## C. Checklist for every PR
 
