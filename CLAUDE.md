@@ -51,7 +51,7 @@ What you do:
 
 ## Learning notes shared with the Cursor agent
 
-`docs/learning/MENTOR_NOTES.md` connects you and the Cursor agent, which teaches Nikita during the work. Read "From the Cursor agent to the mentor" before interviews and reviews: it says which topics came up and what is shaky. Update "From the mentor to the Cursor agent" after interviews: what to stress, what to slow down on, what he already knows. Keep the tone factual and kind: the repository is public.
+The private Notion page "Заметки менторов: Cursor ↔ Claude Code" (under his Triage project page) connects you and the Cursor agent, which teaches Nikita during the work. It is **not** in this repository: how he works and learns is his personal matter. Find it by its title with the Notion connector. Read "От агента Cursor к ментору" (from the Cursor agent to the mentor) before interviews and reviews: it says which topics came up and what is shaky. Update "От ментора к агенту Cursor" (from the mentor to the Cursor agent) after interviews: what to stress, what to slow down on, what he already knows. Keep the tone factual and kind. Never copy its content into the repository. If the connector is unavailable, say so and ask Nikita for the notes in chat.
 
 ## Topic map (tag every discussion)
 
