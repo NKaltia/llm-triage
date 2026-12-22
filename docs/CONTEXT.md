@@ -112,6 +112,7 @@ The project's memory. Many decisions were made in conversations: brainstorming, 
 - **Full LLM-judge validation** against human labels.
 - **The router as an npm library.**
 - **Multi-tier routing:** three or four model levels instead of cheap / strong.
+- **Git hooks (husky + lint-staged):** run Prettier and ESLint on staged files before every commit. To try and understand (Nikita has not used hooks yet); CI stays the real gate because hooks can be skipped. Until then: format on save in the editor.
 
 ## What each course lecture asks (Dr. Yair Even-Zohar)
 

@@ -1,0 +1,3 @@
+# Project documents are written by hand; reformatting them would only create noisy diffs.
+docs/
+*.md
