@@ -2,7 +2,7 @@
 
 The living to-do list of the project. **Claude Code reads it at the start of every session** (see `CLAUDE.md`). It reminds Nikita of open items, checks that the agreed workflow is followed, and ticks items off here when they are done, through a PR like any other change.
 
-Current milestone: **M0** (`ROADMAP.md`). Class-10 target: a walking skeleton (`ROADMAP.md`, M3). Supervisor topics: private Notion page. Last updated: 2026-12-05 (spikes reordered).
+Current milestone: **M0** (`ROADMAP.md`). Class-10 target: a walking skeleton (`ROADMAP.md`, M3). Supervisor topics: private Notion page. Last updated: 2026-12-22 (skeleton done; priorities for class 10).
 
 ## A. One-time setup (before or with the first code PR)
 
@@ -24,8 +24,8 @@ Spikes are short, time-boxed checks. Their code may be thrown away; the **result
 🛑 marks a stop point: take it to the Claude Code mentor before going on. Between stop points the Cursor agent teaches during the work.
 
 - [x] Plan the skeleton with the mentor: modules, folders, tooling (2026-12-11: one package, modules in `src/modules/`).
-- [ ] Repository skeleton on `chore/repo-skeleton`: TypeScript strict, ESLint and Prettier, Vitest with one test, Docker Compose with PostgreSQL + pgvector, `.env.example`, a GitHub Actions CI with lint, typecheck and tests.
-- [ ] 🛑 Review of the skeleton PR.
+- [x] Repository skeleton on `chore/repo-skeleton` (PR #6, merged 2026-12-22): TypeScript strict, ESLint and Prettier, Vitest with one test, Docker Compose with PostgreSQL + pgvector, `.env.example`, a GitHub Actions CI with lint, typecheck and tests.
+- [x] 🛑 Review of the skeleton PR (2026-12-22, in the Claude chat: clean; it was merged without the automatic review, which is not set up yet).
 - [ ] 🛑 Set up the Claude auto-review and the "CI must be green" rule together (§A).
 - [ ] Spike 1: one OpenRouter call. Do token usage and cost fields come back?
 - [ ] 🛑 Design spike 2 with the mentor: datasets, candidate models, grading.
@@ -34,7 +34,22 @@ Spikes are short, time-boxed checks. Their code may be thrown away; the **result
 - [ ] 🛑 M0 milestone review and interview; update the learning log.
 - Spike 3 (Jev) when there is time: not needed for the walking skeleton. Spikes 4 and 5 moved to M3 (`CONTEXT.md`, 2026-12-05).
 
+## Priorities for class 10 (around 2026-12-30)
+
+Nothing is cut, but the work is done in priority order, so that a runnable version exists even if a week goes badly.
+- **P0, must have by class 10:**
+  1. the automatic review (§A);
+  2. spike 1;
+  3. the gateway passes a pinned-model request through and writes a trace (R1, R3);
+  4. the router-lite for `model: "auto"`.
+- **P1, if time allows before class 10:** retries with the fake provider (R2); AI Second Brain through Triage (R9).
+- **P2, right after class 10:** spike 2 (mini-matrix), then the harness, kNN and Jev.
+
+Ask the supervisor on Wednesday: the exact date of class 10, and what he expects to see.
+
 ## B2. After M0: the rest of the walking skeleton (no fixed dates; the order matters)
+
+- [ ] **Before the first async code:** switch ESLint to the type-aware rules (`tseslint.configs.recommendedTypeChecked`). The key one is `no-floating-promises`, which catches a forgotten `await`. In the gateway, a forgotten `await` on a retry or a trace write is a classic bug.
 
 - [ ] 🛑 Before coding: the request lifecycle through the gateway.
 - [ ] Gateway: a pinned-model request passes through; tenants; one trace per request in the database (R1, R3).
