@@ -2,7 +2,7 @@
 
 The living to-do list of the project. **Claude Code reads it at the start of every session** (see `CLAUDE.md`). It reminds Nikita of open items, checks that the agreed workflow is followed, and ticks items off here when they are done, through a PR like any other change.
 
-Current milestone: **M0** (`ROADMAP.md`). Class-10 target: a walking skeleton (`ROADMAP.md`, M3). Supervisor topics: private Notion page. Last updated: 2026-12-05 (spikes reordered).
+Current milestone: **M0** (`ROADMAP.md`). Class-10 target: a walking skeleton (`ROADMAP.md`, M3). Supervisor topics: private Notion page. Last updated: 2026-12-22 (skeleton done; review fixes planned).
 
 ## A. One-time setup (before or with the first code PR)
 
@@ -24,8 +24,13 @@ Spikes are short, time-boxed checks. Their code may be thrown away; the **result
 🛑 marks a stop point: take it to the Claude Code mentor before going on. Between stop points the Cursor agent teaches during the work.
 
 - [x] Plan the skeleton with the mentor: modules, folders, tooling (2026-12-11: one package, modules in `src/modules/`).
-- [ ] Repository skeleton on `chore/repo-skeleton`: TypeScript strict, ESLint and Prettier, Vitest with one test, Docker Compose with PostgreSQL + pgvector, `.env.example`, a GitHub Actions CI with lint, typecheck and tests.
-- [ ] 🛑 Review of the skeleton PR.
+- [x] Repository skeleton on `chore/repo-skeleton`: TypeScript strict, ESLint and Prettier, Vitest with one test, Docker Compose with PostgreSQL + pgvector, `.env.example`, a GitHub Actions CI with lint, typecheck and tests (PR #6).
+- [x] 🛑 Review of the skeleton PR (2026-12-22, after the merge; next time: before the merge).
+- [ ] Fixes from the skeleton review, one small PR `chore/skeleton-review-fixes`:
+  - ESLint with type information (`recommendedTypeChecked`), so that a forgotten `await` (`no-floating-promises`) fails the lint;
+  - a "Getting started" section in `README.md`: Node version, `npm ci`, `.env` from `.env.example`, `docker compose up -d`, `npm test`;
+  - `docker-compose.yml`: a clear error when `.env` is missing (`${VAR:?…}`);
+  - one decision-log entry in `docs/CONTEXT.md` for the tool versions (Node 26, TypeScript 6.0, pgvector 0.8.7, host port 5433) and when to revisit them.
 - [ ] 🛑 Set up the Claude auto-review and the "CI must be green" rule together (§A).
 - [ ] Spike 1: one OpenRouter call. Do token usage and cost fields come back?
 - [ ] 🛑 Design spike 2 with the mentor: datasets, candidate models, grading.
